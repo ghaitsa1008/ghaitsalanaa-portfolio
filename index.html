@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#173d30" />
+    <meta
+      name="description"
+      content="Portfolio pribadi Ghaitsa Kesyafa Syahlarana, mahasiswa Sistem Informasi Universitas Komputama Cilacap."
+    />
+    <title>Ghaitsa Kesyafa Syahlarana | Digital Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header" id="header">
+      <div class="container nav-container">
+        <a href="#home" class="brand" aria-label="Ghaitsa Portfolio - Beranda">
+          <span class="brand-mark">GS</span>
+          <span class="brand-text">
+            <strong>GHAITSA</strong>
+            <small>DIGITAL PORTFOLIO</small>
+          </span>
+        </a>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+          <a href="#home" class="nav-link active">Beranda</a>
+          <a href="#about" class="nav-link">Tentang</a>
+          <a href="#experience" class="nav-link">Pendidikan</a>
+          <a href="#skills" class="nav-link">Keahlian</a>
+          <a href="#contact" class="nav-link">Kontak</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            class="icon-button"
+            id="themeToggle"
+            type="button"
+            aria-label="Aktifkan tema gelap"
+            title="Ganti tema"
+          >
+            <i class="ri-moon-line" aria-hidden="true"></i>
+          </button>
+
+          <a href="#contact" class="btn btn-small btn-dark nav-cta">
+            Hubungi Saya <i class="ri-arrow-right-up-line"></i>
+          </a>
+
+          <button
+            class="icon-button menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="navMenu"
+          >
+            <i class="ri-menu-3-line" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content reveal">
+            <span class="eyebrow">
+              <span class="eyebrow-line"></span>
+              INFORMATION SYSTEMS STUDENT
+            </span>
+
+            <p class="hero-pretitle">Halo, saya</p>
+            <h1>Ghaitsa Kesyafa <span>Syahlarana.</span></h1>
+
+            <p class="hero-description">
+              Mahasiswa S1 Sistem Informasi di Universitas Komputama Cilacap
+              yang memiliki ketertarikan pada web development, software
+              engineering, UI/UX, dan perkembangan teknologi digital.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#about" class="btn btn-dark">
+                Kenali Saya <i class="ri-arrow-down-line"></i>
+              </a>
+              <a href="#contact" class="btn btn-outline">
+                Mari Terhubung <i class="ri-arrow-right-up-line"></i>
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <div>
+                <span class="meta-label">LOKASI</span>
+                <strong>Cilacap, Indonesia</strong>
+              </div>
+              <div>
+                <span class="meta-label">STATUS</span>
+                <strong>Mahasiswa S1</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="portrait-frame">
+              <div class="portrait-image">
+                <img
+                  src="assets/profile.jpg"
+                  alt="Foto profil Ghaitsa Kesyafa Syahlarana"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="portrait-placeholder">
+                  <i class="ri-user-3-line"></i>
+                  <span>Profile Photograph</span>
+                  <small>Foto Ghaitsa akan ditampilkan di sini</small>
+                </div>
+              </div>
+              <div class="portrait-caption">
+                <span>PERSONAL PROFILE</span>
+                <span>01 / 05</span>
+              </div>
+            </div>
+
+            <div class="floating-note">
+              <i class="ri-sparkling-2-line"></i>
+              <span>Learning · Growing · Creating</span>
+            </div>
+            <div class="hero-decoration"></div>
+          </div>
+        </div>
+
+        <div class="container hero-bottom">
+          <span>SCROLL TO EXPLORE</span>
+          <span class="scroll-line"></span>
+          <span>01 — 05</span>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section about-section" id="about">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">01 / ABOUT ME</span>
+            <h2>Mengenal lebih dekat <em>perjalanan saya.</em></h2>
+            <p>
+              Sebuah ruang untuk mengenal latar belakang, ketertarikan, dan
+              prinsip yang menjadi bagian dari perjalanan saya.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-main reveal">
+              <span class="card-kicker">A LITTLE INTRODUCTION</span>
+              <h3>Mengubah ide menjadi sesuatu yang berarti.</h3>
+              <p>
+                Saya percaya proses belajar, rasa ingin tahu, dan konsistensi
+                adalah bagian penting untuk menghasilkan karya yang baik. Bagi
+                saya, teknologi bukan hanya tentang alat, tetapi juga tentang
+                bagaimana menciptakan solusi yang bermanfaat.
+              </p>
+              <div class="about-signature">Ghaitsa Kesyafa Syahlarana</div>
+            </div>
+
+            <div class="about-details reveal">
+              <div class="detail-item">
+                <span class="detail-number">01</span>
+                <div>
+                  <span class="detail-label">PENDIDIKAN</span>
+                  <strong>S1 Sistem Informasi</strong>
+                  <p>Universitas Komputama Cilacap</p>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-number">02</span>
+                <div>
+                  <span class="detail-label">MINAT</span>
+                  <strong>Teknologi Digital</strong>
+                  <p>Web Development, Software Engineering, UI/UX</p>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-number">03</span>
+                <div>
+                  <span class="detail-label">DOMISILI</span>
+                  <strong>Cilacap</strong>
+                  <p>Jawa Tengah, Indonesia</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE / EDUCATION -->
+      <section class="section experience-section" id="experience">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">02 / MY JOURNEY</span>
+            <h2>Perjalanan <em>pendidikan & pengalaman.</em></h2>
+            <p>
+              Setiap pengalaman memberikan kesempatan untuk belajar, berkembang,
+              dan membangun pemahaman baru.
+            </p>
+          </div>
+
+          <div class="experience-grid">
+            <article class="experience-card featured-card reveal">
+              <div class="experience-top">
+                <span class="experience-index">01</span>
+                <span class="status-tag">PENGALAMAN</span>
+              </div>
+              <div class="experience-icon">
+                <i class="ri-briefcase-4-line"></i>
+              </div>
+              <span class="experience-type">PRAKTIK KERJA LAPANGAN</span>
+              <h3>Biro Administrasi Akademik</h3>
+              <p class="experience-place">Universitas Amikom Purwokerto</p>
+              <p class="experience-description">
+                Mendapatkan pengalaman praktik kerja lapangan di bagian BAA
+                (Biro Administrasi Akademik), serta mengenal lingkungan kerja
+                dan proses administrasi akademik.
+              </p>
+              <div class="experience-footer">
+                <span><i class="ri-map-pin-line"></i> Purwokerto</span>
+                <span>PKL</span>
+              </div>
+            </article>
+
+            <article class="experience-card reveal">
+              <div class="experience-top">
+                <span class="experience-index">02</span>
+                <span class="status-tag current">SAAT INI</span>
+              </div>
+
+              <div class="institution-identity">
+                <div class="institution-logo-frame university-logo-frame">
+                  <img
+                    class="institution-logo university-logo"
+                    src="https://sistem.lldikti6.id/data/logo/061084.jpg"
+                    alt="Logo Universitas Komputama Cilacap"
+                    loading="lazy"
+                  />
+                </div>
+                <div>
+                  <span class="experience-type">PERGURUAN TINGGI</span>
+                  <h3>Universitas Komputama Cilacap</h3>
+                </div>
+              </div>
+
+              <p class="experience-place">S1 Sistem Informasi</p>
+              <p class="experience-description">
+                Menempuh pendidikan tinggi dengan fokus pada bidang sistem
+                informasi dan pemanfaatan teknologi digital.
+              </p>
+              <div class="experience-footer">
+                <span><i class="ri-graduation-cap-line"></i> Sarjana</span>
+                <span>Berlangsung</span>
+              </div>
+            </article>
+
+            <article class="experience-card reveal">
+              <div class="experience-top">
+                <span class="experience-index">03</span>
+                <span class="status-tag">PENDIDIKAN</span>
+              </div>
+
+              <div class="institution-identity">
+                <div class="institution-logo-frame school-logo-frame">
+                  <img
+                    class="institution-logo school-logo"
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlqYQoAg-UhG-R17164IrnJmeG5lUx26cWD1N48d8jD__7djVPWrfgW1ED&s=10"
+                    alt="Logo SMK Farmasi Majenang"
+                    loading="lazy"
+                  />
+                </div>
+                <div>
+                  <span class="experience-type">SEKOLAH MENENGAH KEJURUAN</span>
+                  <h3>SMK Farmasi Majenang</h3>
+                </div>
+              </div>
+
+              <p class="experience-place">Rekayasa Perangkat Lunak</p>
+              <p class="experience-description">
+                Membangun dasar pengetahuan dan keterampilan di bidang Rekayasa
+                Perangkat Lunak serta mengenal dunia teknologi.
+              </p>
+              <div class="experience-footer">
+                <span><i class="ri-book-open-line"></i> SMK</span>
+                <span>Pendidikan sebelumnya</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="section skills-section" id="skills">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">03 / WHAT I DO</span>
+            <h2>Bidang yang terus <em>saya kembangkan.</em></h2>
+            <p>
+              Kumpulan pengetahuan dan kemampuan yang menjadi bagian dari proses
+              belajar saya.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="skill-card reveal">
+              <div class="skill-card-top">
+                <span class="skill-number">01</span>
+                <i class="ri-code-s-slash-line"></i>
+              </div>
+              <h3>Web Development</h3>
+              <p>
+                Mempelajari pengembangan website dan membangun tampilan digital
+                yang fungsional serta responsif.
+              </p>
+              <div class="skill-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Tailwind</span>
+                <span>React</span>
+              </div>
+            </article>
+
+            <article class="skill-card reveal">
+              <div class="skill-card-top">
+                <span class="skill-number">02</span>
+                <i class="ri-terminal-box-line"></i>
+              </div>
+              <h3>Software Engineering</h3>
+              <p>
+                Mengenal logika pemrograman, pengelolaan kode, database, dan
+                prinsip pengembangan perangkat lunak.
+              </p>
+              <div class="skill-tags">
+                <span>Logic</span>
+                <span>Git</span>
+                <span>Database</span>
+                <span>Clean Architecture</span>
+              </div>
+            </article>
+
+            <article class="skill-card reveal">
+              <div class="skill-card-top">
+                <span class="skill-number">03</span>
+                <i class="ri-team-line"></i>
+              </div>
+              <h3>Administration & Collaboration</h3>
+              <p>
+                Mengembangkan kemampuan bekerja sama, berkomunikasi, bertanggung
+                jawab, dan menyelesaikan masalah.
+              </p>
+              <div class="skill-tags">
+                <span>Academic Workflow</span>
+                <span>Teamwork</span>
+                <span>Responsibility</span>
+                <span>Problem Solving</span>
+                <span>Communication</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="contact-wrapper reveal">
+            <div class="contact-content">
+              <span class="eyebrow">04 / GET IN TOUCH</span>
+              <h2>Mari ciptakan sesuatu <em>yang berarti.</em></h2>
+              <p>
+                Terbuka untuk terhubung, berbagi ide, bertukar pengalaman, dan
+                menjelajahi kesempatan baru.
+              </p>
+
+              <div class="contact-email">
+                <span class="contact-label">EMAIL</span>
+                <strong id="contactEmailDisplay">EMAIL_ANDA@example.com</strong>
+                <button
+                  type="button"
+                  class="copy-button"
+                  id="copyEmail"
+                  aria-label="Salin alamat email"
+                >
+                  <i class="ri-file-copy-line"></i>
+                </button>
+              </div>
+              <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+            </div>
+
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-heading">
+                <span>LET'S TALK</span>
+                <i class="ri-send-plane-line"></i>
+              </div>
+
+              <div class="form-group">
+                <label for="fullName">Nama lengkap</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="Masukkan nama Anda"
+                  autocomplete="name"
+                  required
+                  minlength="2"
+                />
+                <small class="field-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Alamat email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="nama@email.com"
+                  autocomplete="email"
+                  required
+                />
+                <small class="field-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Pesan</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  placeholder="Tuliskan pesan Anda..."
+                  required
+                  minlength="10"
+                ></textarea>
+                <small class="field-error"></small>
+              </div>
+
+              <button type="submit" class="btn btn-light form-submit">
+                Kirim Pesan <i class="ri-arrow-right-up-line"></i>
+              </button>
+              <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <a href="#home" class="brand footer-brand">
+          <span class="brand-mark">GS</span>
+          <span class="brand-text">
+            <strong>GHAITSA</strong>
+            <small>DIGITAL PORTFOLIO</small>
+          </span>
+        </a>
+
+        <p>Belajar, berkembang, dan menciptakan hal bermakna.</p>
+        <span class="copyright">
+          © <span id="currentYear"></span> Ghaitsa Kesyafa Syahlarana.
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
