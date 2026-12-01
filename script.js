@@ -6,9 +6,9 @@ const CONTACT_EMAIL = "kesyafaghaitsa@gmail.com";
 const THEME_STORAGE_KEY = "ghaitsa-theme";
 
 // KONFIGURASI EMAILJS (Ganti dengan Template ID & Public Key dari dashboard EmailJS kamu)
-const EMAILJS_PUBLIC_KEY = "GANTI_DENGAN_PUBLIC_KEY_KAMU";
+const EMAILJS_PUBLIC_KEY = "1EAjVTFoNoGf3UsLr";
 const EMAILJS_SERVICE_ID = "service_wm5gcbs";
-const EMAILJS_TEMPLATE_ID = "GANTI_DENGAN_TEMPLATE_ID_KAMU";
+const EMAILJS_TEMPLATE_ID = "template_myfmdkf";
 
 /* =========================================
    ELEMENT REFERENCES
