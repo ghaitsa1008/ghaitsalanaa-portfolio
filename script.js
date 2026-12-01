@@ -5,6 +5,11 @@
 const CONTACT_EMAIL = "kesyafaghaitsa@gmail.com";
 const THEME_STORAGE_KEY = "ghaitsa-theme";
 
+// KONFIGURASI EMAILJS (Ganti dengan Template ID & Public Key dari dashboard EmailJS kamu)
+const EMAILJS_PUBLIC_KEY = "GANTI_DENGAN_PUBLIC_KEY_KAMU";
+const EMAILJS_SERVICE_ID = "service_wm5gcbs";
+const EMAILJS_TEMPLATE_ID = "GANTI_DENGAN_TEMPLATE_ID_KAMU";
+
 /* =========================================
    ELEMENT REFERENCES
    ========================================= */
@@ -193,7 +198,7 @@ function initializeCopyEmail() {
 }
 
 /* =========================================
-   FORM VALIDATION
+   FORM VALIDATION & EMAILJS SUBMIT
    ========================================= */
 
 function showFieldError(input, message) {
@@ -261,6 +266,12 @@ function validateMessage() {
 function initializeForm() {
   if (!contactForm) return;
 
+  if (typeof emailjs !== "undefined") {
+    emailjs.init({
+      publicKey: EMAILJS_PUBLIC_KEY,
+    });
+  }
+
   const fields = [fullNameInput, emailInput, messageInput];
 
   fields.forEach((field) => {
@@ -281,7 +292,7 @@ function initializeForm() {
     });
   });
 
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     if (formFeedback) {
@@ -299,23 +310,46 @@ function initializeForm() {
       return;
     }
 
-    const name = fullNameInput.value.trim();
-    const senderEmail = emailInput.value.trim();
-    const message = messageInput.value.trim();
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton ? submitButton.innerHTML : "Kirim Pesan";
 
-    const subject = encodeURIComponent(`Pesan portfolio dari ${name}`);
-
-    const body = encodeURIComponent(
-      `Nama: ${name}\nEmail: ${senderEmail}\n\nPesan:\n${message}`,
-    );
-
-    const mailtoURL = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-
-    if (formFeedback) {
-      formFeedback.textContent = "Membuka aplikasi email Anda...";
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Mengirim pesan...";
     }
 
-    window.location.href = mailtoURL;
+    if (formFeedback) {
+      formFeedback.textContent = "Sedang mengirim pesan...";
+    }
+
+    const templateParams = {
+      from_name: fullNameInput.value.trim(),
+      from_email: emailInput.value.trim(),
+      message: messageInput.value.trim(),
+    };
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        templateParams
+      );
+
+      if (formFeedback) {
+        formFeedback.textContent = "Pesan berhasil terkirim! Terima kasih telah menghubungi.";
+      }
+      contactForm.reset();
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      if (formFeedback) {
+        formFeedback.textContent = "Gagal mengirim pesan. Silakan coba lagi beberapa saat.";
+      }
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonText;
+      }
+    }
   });
 }
 
@@ -348,78 +382,63 @@ function initializeScrollReveal() {
     },
     {
       threshold: 0.12,
-      rootMargin: "0px 0px -35px 0px",
-    },
-  );
-
-  revealElements.forEach((element) => {
-    observer.observe(element);
-  });
+      rootMargin: "0px 0px -35px 0px",},
+);
+revealElements.forEach((element) => {
+observer.observe(element);
+});
 }
-
 /* =========================================
-   ACTIVE NAVIGATION
-   ========================================= */
-
+ACTIVE NAVIGATION
+========================================= */
 function initializeActiveNavigation() {
-  const sections = document.querySelectorAll("main section[id]");
-
-  if (!sections.length || !("IntersectionObserver" in window)) {
-    return;
-  }
-
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        const activeId = entry.target.id;
-
-        navLinks.forEach((link) => {
-          const isActive = link.getAttribute("href") === `#${activeId}`;
-
-          link.classList.toggle("active", isActive);
-
-          if (isActive) {
-            link.setAttribute("aria-current", "page");
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        });
-      });
-    },
-    {
-      rootMargin: "-35% 0px -55% 0px",
-    },
-  );
-
-  sections.forEach((section) => {
-    sectionObserver.observe(section);
-  });
+const sections = document.querySelectorAll("main section[id]");
+if (!sections.length || !("IntersectionObserver" in window)) {
+return;
 }
+const sectionObserver = new IntersectionObserver(
+(entries) => {
+entries.forEach((entry) => {
+if (!entry.isIntersecting) return;
+const activeId = entry.target.id;
+navLinks.forEach((link) => {
+const isActive = link.getAttribute("href") === `#${activeId}`;
 
+link.classList.toggle("active", isActive);
+if (isActive) {
+link.setAttribute("aria-current", "page");
+} else {
+link.removeAttribute("aria-current");
+}
+});
+});
+},
+{
+rootMargin: "-35% 0px -55% 0px",
+},
+);
+sections.forEach((section) => {
+sectionObserver.observe(section);
+});
+}
 /* =========================================
-   FOOTER YEAR
-   ========================================= */
-
+FOOTER YEAR
+========================================= */
 function initializeFooterYear() {
-  if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
-  }
+if (currentYear) {
+currentYear.textContent = new Date().getFullYear();
 }
-
+}
 /* =========================================
-   INITIALIZE WEBSITE
-   ========================================= */
-
+INITIALIZE WEBSITE
+========================================= */
 function initializeWebsite() {
-  initializeTheme();
-  initializeNavigation();
-  initializeCopyEmail();
-  initializeForm();
-  initializeScrollReveal();
-  initializeActiveNavigation();
-  initializeFooterYear();
+initializeTheme();
+initializeNavigation();
+initializeCopyEmail();
+initializeForm();
+initializeScrollReveal();
+initializeActiveNavigation();
+initializeFooterYear();
 }
-
 initializeWebsite();
